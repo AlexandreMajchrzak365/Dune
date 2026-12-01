@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue" data-page="ai">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Dune — the Butlerian Jihad and our time</title>
+<meta name="description" content="Why Dune's humanity outlawed thinking machines, and what the Butlerian Jihad tells us about artificial intelligence in 2026.">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="fr" href="../fr/ai.html">
+<link rel="alternate" hreflang="en" href="../en/ai.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="swap">
+<header class="site-header"><a class="brand" href="index.html" aria-label="Dune"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd391"/><stop offset="1" stop-color="#b5571f"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#bg)" stroke-width="1.2"/><circle cx="20" cy="16" r="6" fill="url(#bg)"/><path d="M3 27c5-4 10-5 17-2s11 2 17-2v5c-6 4-11 5-17 2S8 27 3 31z" fill="#e6c08a" opacity=".9"/></svg><span><span class="brand-word">DUNE</span><span class="brand-sub">Frank Herbert's universe</span></span></a><nav class="nav" aria-label="Navigation"><a href="index.html" data-page="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 18c3-4 6-6 9-6s6 2 9 6"/><path d="M6 18c2-2 4-3 6-3s4 1 6 3"/><circle cx="12" cy="7" r="3"/></svg><span>Home</span></a><a href="books.html" data-page="books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5c3-1 6-1 8 1v13c-2-2-5-2-8-1z"/><path d="M20 5c-3-1-6-1-8 1v13c2-2 5-2 8-1z"/></svg><span>The Books</span></a><a href="ai.html" data-page="ai" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>AI & Jihad</span></a><a href="films.html" data-page="films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v4M16 5v4M8 15v4M16 15v4"/></svg><span>The Films</span></a><a href="game.html" data-page="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg><span>The Game</span></a><a href="sources.html" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M7 4h11a2 2 0 0 1 0 4H8"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M9 12h6M9 16h4"/></svg><span>Sources</span></a></nav><div class="lang" role="group" aria-label="Language"><a href="../fr/ai.html" hreflang="fr" aria-current="false" data-lang="fr">FR</a><a href="../en/ai.html" hreflang="en" aria-current="true" data-lang="en">EN</a></div><button class="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button><div class="progress"></div></header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="machine-eye reveal"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="eyeg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a3a"/><stop offset=".35" stop-color="#b3261e"/><stop offset=".7" stop-color="#2a0806"/><stop offset="1" stop-color="#050203"/></radialGradient><radialGradient id="eyeh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a50" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a50" stop-opacity="0"/></radialGradient></defs>
+<circle cx="100" cy="100" r="98" fill="url(#eyeh)"/>
+<circle cx="100" cy="100" r="78" fill="#0b0f18" stroke="#5ab4e6" stroke-opacity=".5"/>
+<circle cx="100" cy="100" r="66" fill="none" stroke="#5ab4e6" stroke-opacity=".35" stroke-dasharray="2 6"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="30s" repeatCount="indefinite"/></circle>
+<circle cx="100" cy="100" r="88" fill="none" stroke="#5ab4e6" stroke-opacity=".2" stroke-dasharray="40 10 4 10"><animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="50s" repeatCount="indefinite"/></circle>
+<g class="iris"><circle cx="100" cy="100" r="36" fill="url(#eyeg)"/><circle cx="100" cy="100" r="10" fill="#ffd2b8"><animate attributeName="r" values="9;12;9" dur="3s" repeatCount="indefinite"/></circle><circle cx="92" cy="92" r="4" fill="#fff" opacity=".7"/></g>
+</svg></div>
+    <span class="eyebrow reveal">Artificial intelligence · 10,000 years before Dune</span>
+    <h1 class="reveal d1">The Butlerian Jihad</h1>
+    <p class="lead reveal d2">There are no computers or robots in Dune. That's not an oversight: it's the result of a war. Humanity destroyed its thinking machines and turned them into a religious taboo.</p>
+    <blockquote class="quote reveal d3" style="max-width:720px;margin:40px auto 0;text-align:left">“Thou shalt not make a machine in the likeness of a human mind.”<cite>Commandment of the Orange Catholic Bible</cite></blockquote>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="container grid g2" style="align-items:start">
+    <div class="prose reveal">
+      <span class="eyebrow">What Frank Herbert says</span>
+      <h2>A revolt against dependence</h2>
+      <p>Frank Herbert gives very few details. The <em>Dune</em> glossary describes the Butlerian Jihad as a crusade against computers, thinking machines and conscious robots, begun in 201 and ended in 108 before the Guild. What remains is a commandment in the Orange Catholic Bible, still obeyed across the Empire 10,000 years later.</p>
+      <p>The meaning of that war is given in the very first chapter, when Reverend Mother Mohiam explains to Paul that men once handed their thinking over to machines in the hope of being set free… and that this only allowed <strong>other men, the masters of the machines, to enslave them</strong>.</p>
+      <p>In other words, in Herbert the danger isn't a killer robot. It's delegation: whatever we stop thinking for ourselves, someone else ends up thinking for us. In <em>God Emperor</em>, Leto II adds that the Jihad targeted a “machine-attitude” as much as the machines themselves.</p>
+    </div>
+    <div class="reveal d2">
+      <div class="panel">
+        <span class="eyebrow">Where does the name come from?</span>
+        <h3>Samuel Butler, 1863</h3>
+        <p>The name recalls the English writer Samuel Butler. In an 1863 essay, <em>Darwin among the Machines</em>, he imagined machines evolving like living beings until they dominated humanity, and proposed — half seriously, half satirically — destroying them before it was too late. In his novel <em>Erewhon</em> (1872), a society has banned machines out of fear of their evolution.</p>
+        <p class="muted" style="margin:0">In the prequels later written by Brian Herbert and Kevin J. Anderson, the name comes from a character, Serena Butler.</p>
+      </div>
+      <div class="panel" style="margin-top:20px">
+        <span class="eyebrow">Two versions</span>
+        <h3>Frank Herbert vs the prequels</h3>
+        <p><strong>Frank Herbert</strong> leaves the Jihad vague: a moral, almost spiritual revolt against dependence on machines.</p>
+        <p style="margin:0"><strong>The <em>Legends of Dune</em> trilogy</strong> (2002–2004) turns it into a spectacular war against conscious machines led by the AI Omnius and the robot Erasmus. HBO's <em>Dune: Prophecy</em> (2024) opens in the aftermath of that war.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Heirs of the ban</span>
+      <h2>What replaced the machines</h2>
+      <p class="lead">Without computers, the Imperium had to push humans beyond their limits. Every great institution in Dune is born from that void.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 30c-4-3-5-8-3-12 3-7 12-9 18-6 6 2 8 9 6 14-1 3-3 5-5 6v6H18v-5z"/><path d="M20 22h8M24 18v8"/></svg></span><h4>Mentats</h4><p>“Human computers,” trained to calculate, cross-reference and predict. Thufir Hawat is the perfect example — and his fallibility is the limit.</p></div>
+      <div class="card reveal d1"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="16"/><path d="M8 24s7-8 16-8 16 8 16 8-7 8-16 8-16-8-16-8z"/><circle cx="24" cy="24" r="4"/></svg></span><h4>Bene Gesserit</h4><p>Mastery of body, memory and Voice, and a breeding program spanning thousands of years: engineering humans instead of engineering machines.</p></div>
+      <div class="card reveal d2"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="6"/><ellipse cx="24" cy="24" rx="18" ry="7"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(-60 24 24)"/></svg></span><h4>Navigators</h4><p>To fold space without a computer, you must see the safe path. Spice gives them that prescience — hence the whole Empire's dependence on Arrakis.</p></div>
+      <div class="card reveal d3"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="8"/><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/></svg></span><h4>Ix &amp; Tleilax</h4><p>Those who skirt the ban. Ix's machines push right up to the line; the Tleilaxu manipulate living matter. In the later books, the temptation returns.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Dune ↔ 2026</span>
+      <h2>The parallels with today</h2>
+      <p class="lead">Frank Herbert was writing in 1965, when computers still filled entire rooms. Sixty years later, his intuitions read differently.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>Handing thought to machines</h4><p>People of the past delegated their decisions to machines and lost their freedom.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>“Cognitive offloading”</h4><p>In 2025, a Microsoft Research and Carnegie Mellon survey of 319 knowledge workers linked higher confidence in generative AI with less critical thinking. An MIT Media Lab study measuring the brain activity of 54 participants found lower engagement among those writing with a chatbot. The findings are still debated, but they raise Herbert's question: what do we unlearn when we delegate?</p></div></div>
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>“Other men with machines”</h4><p>The real danger: those who own the machines dominate those who depend on them.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>Concentration of power</h4><p>Training the most advanced models takes chips, data centers and capital that only a handful of companies and states possess. The debates over digital sovereignty, open models and chip export controls are exactly this question: who holds the machines?</p></div></div>
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>“In the likeness of a human mind”</h4><p>The commandment specifically forbids imitating the human mind.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>Machines that sound like us</h4><p>Conversational assistants speak like us, and some apps market themselves as “companions.” In Europe, since August 2, 2026, the AI Act requires telling people when they are interacting with an AI. Emotional attachment to machines is now a public question.</p></div></div>
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>A religious commandment</h4><p>The ban is absolute, sacred, and enforced everywhere for 10,000 years.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>Rules, not a taboo</h4><p>The EU AI Act entered into force on August 1, 2024. Certain practices have been banned since February 2025. An “omnibus” adopted in July 2026 pushed obligations for high-risk systems back to December 2, 2027 and August 2, 2028. In 2024 the Council of Europe opened the first binding international treaty on AI. We regulate rather than prohibit, and the pace is hotly debated.</p></div></div>
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>Mentats</h4><p>Humans trained to replace the machine.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>Human in the loop</h4><p>Rather than replacing the machine, the talk is of supervising it: human sign-off on sensitive decisions, “centaur” teams combining human expertise and computation. Human know-how becomes a value again, like Dune's Mentat.</p></div></div>
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>The Jihad</h4><p>A violent, total rejection that shapes the civilization that follows.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>Worries and pushback</h4><p>In 2023, researchers and industry figures signed open letters calling for a pause or comparing AI risk to pandemics. The same year, Hollywood's writers' and actors' strikes won protections against AI. The reactions are real, but they go through negotiation rather than crusade.</p></div></div>
+      <div class="cmp reveal"><div class="then"><small>In Dune</small><h4>Prescience</h4><p>Seeing the future locks Paul into paths already traced.</p></div><div class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="now"><small>Today</small><h4>Predictive algorithms</h4><p>Recommendations, feeds, scoring: systems that anticipate our choices can also narrow them. Leto II's Golden Path — an unpredictable humanity — starts to sound like a plea for diverse paths.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid g2" style="align-items:start">
+    <div class="panel reveal">
+      <span class="eyebrow">A nuanced reading</span>
+      <h2>Dune is not an anti-AI manifesto</h2>
+      <p>The Butlerian Jihad is often quoted as a technophobic prophecy. It's subtler than that. Banning machines didn't free Dune's humanity: it produced a feudal empire, the Guild's monopoly, Bene Gesserit eugenics and total dependence on a drug. Power didn't disappear; it changed hands.</p>
+      <p>So Herbert's real question isn't “machines or no machines,” but: <strong>who decides, who controls, and what do we stop knowing how to do?</strong></p>
+      <p style="margin:0">AI advocates read it as a case for tools that augment people without replacing them. Its critics read a warning about lost skills and concentrated power. Both readings fit the text.</p>
+    </div>
+    <div class="reveal d2">
+      <span class="eyebrow">The real timeline</span>
+      <div class="timeline">
+        <div class="tl-item"><span class="when">1863</span><h4>Samuel Butler</h4><p><em>Darwin among the Machines</em>.</p></div>
+        <div class="tl-item"><span class="when">1950</span><h4>Alan Turing</h4><p>“Can machines think?”</p></div>
+        <div class="tl-item"><span class="when">1956</span><h4>Dartmouth workshop</h4><p>The term “artificial intelligence” is born.</p></div>
+        <div class="tl-item"><span class="when">1965</span><h4><em>Dune</em></h4><p>Herbert imagines a future without thinking machines.</p></div>
+        <div class="tl-item"><span class="when">1997</span><h4>Deep Blue</h4><p>IBM beats Garry Kasparov at chess.</p></div>
+        <div class="tl-item"><span class="when">2016</span><h4>AlphaGo</h4><p>DeepMind beats Lee Sedol at Go.</p></div>
+        <div class="tl-item"><span class="when">2017</span><h4>Transformers</h4><p>The architecture behind large language models.</p></div>
+        <div class="tl-item"><span class="when">2022</span><h4>ChatGPT</h4><p>Generative AI goes mainstream.</p></div>
+        <div class="tl-item"><span class="when">2024–2026</span><h4>EU AI Act</h4><p>Enters into force, then is amended for the first time in July 2026.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="narrow center reveal">
+    <p class="serif" style="font-style:italic;font-size:1.3rem;color:var(--sand)">Irony acknowledged: this site was built with the help of an artificial intelligence. Herbert would probably have found that an interesting question — you can judge who was holding the pen.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:24px"><a class="btn" href="books.html#themes">The books' themes</a><a class="btn" href="sources.html">Sources</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd391"/><stop offset="1" stop-color="#b5571f"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#bg)" stroke-width="1.2"/><circle cx="20" cy="16" r="6" fill="url(#bg)"/><path d="M3 27c5-4 10-5 17-2s11 2 17-2v5c-6 4-11 5-17 2S8 27 3 31z" fill="#e6c08a" opacity=".9"/></svg><span><span class="brand-word">DUNE</span><span class="brand-sub">Frank Herbert's universe</span></span></a><p style="margin-top:18px">Unofficial, non-commercial fan site. <em>Dune</em> © Herbert Properties LLC. Films © Legendary / Warner Bros. Music © Hans Zimmer / WaterTower Music. <em>Dune: Imperium</em> © Dire Wolf. All artwork on this site is original (SVG &amp; canvas).</p><p>Tip: click the sand three times (away from the text) to summon Shai-Hulud.</p></div><nav><a href="index.html">Home</a><a href="books.html">The Books</a><a href="ai.html">AI & Jihad</a><a href="films.html">The Films</a><a href="game.html">The Game</a><a href="sources.html">Sources</a></nav></div></footer>
+</div>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

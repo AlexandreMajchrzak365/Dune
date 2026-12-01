@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dusk" data-page="root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune — Choisir la langue · Choose your language</title>
+<meta name="description" content="L'univers de Dune · The universe of Dune">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>
+  // Redirection automatique si une langue a déjà été choisie
+  try { var l = localStorage.getItem("arrakis-lang"); if (l === "fr" || l === "en") location.replace(l + "/index.html"); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="swap">
+<main id="main" style="padding-top:0">
+  <section class="lang-pick">
+    <div>
+      <div class="kicker reveal" style="font-size:.78rem;letter-spacing:.5em;color:var(--spice-2);margin-bottom:26px">ARRAKIS · DUNE · 10191</div>
+      <h1 data-split class="hero-word" >DUNE</h1>
+      <p class="serif reveal d2" style="font-style:italic;font-size:clamp(1.2rem,2.4vw,1.7rem);color:#f0dcbc;margin:10px 0 36px">Choisissez votre langue · Choose your language</p>
+      <div class="btn-row reveal d3" style="justify-content:center">
+        <a class="btn primary" href="fr/index.html" onclick="try{localStorage.setItem('arrakis-lang','fr')}catch(e){}">Français</a>
+        <a class="btn" href="en/index.html" onclick="try{localStorage.setItem('arrakis-lang','en')}catch(e){}">English</a>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
